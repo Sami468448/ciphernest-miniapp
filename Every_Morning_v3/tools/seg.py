@@ -1,0 +1,10 @@
+import sys, numpy as np, librosa
+p=sys.argv[1]; k=int(sys.argv[2])
+y,sr=librosa.load(p,sr=22050)
+C=librosa.feature.chroma_cqt(y=y,sr=sr,hop_length=512)
+M=librosa.feature.mfcc(y=y,sr=sr,hop_length=512,n_mfcc=13)
+F=np.vstack([librosa.util.normalize(C,axis=0),M/ (np.abs(M).max()+1e-9)])
+F=librosa.util.sync(F,librosa.beat.beat_track(y=y,sr=sr,hop_length=512)[1])
+bnd=librosa.segment.agglomerative(F,k)
+_,beats=librosa.beat.beat_track(y=y,sr=sr,hop_length=512,units='time')
+print(p,[round(float(beats[min(b,len(beats)-1)]),1) for b in bnd])

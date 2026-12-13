@@ -1,0 +1,20 @@
+local file	Commons title	size	license	page
+p/mourning/m01_hayez_kiss.jpg	El Beso (Pinacoteca de Brera, Milán, 1859).jpg	6329x7885	Public domain	https://commons.wikimedia.org/wiki/File:El_Beso_(Pinacoteca_de_Brera,_Mil%C3%A1n,_1859).jpg
+p/mourning/m03_dicksee_romeo_juliet.jpg	Frank Bernard Dicksee - Romeo and Juliet, 1884.jpg	1000x1449	Public domain	https://commons.wikimedia.org/wiki/File:Frank_Bernard_Dicksee_-_Romeo_and_Juliet,_1884.jpg
+p/mourning/m04_leighton_god_speed.jpg	Leighton-God Speed!.jpg	2904x4000	Public domain	https://commons.wikimedia.org/wiki/File:Leighton-God_Speed!.jpg
+p/mourning/m05_corot_orpheus.jpg	Jean-Baptiste-Camille Corot - Orpheus Leading Eurydice from the Underworld - Google Art Project.jpg	7195x5897	Public domain	https://commons.wikimedia.org/wiki/File:Jean-Baptiste-Camille_Corot_-_Orpheus_Leading_Eurydice_from_the_Underworld_-_Google_Art_Project.jpg
+p/mourning/m06_fildes_doctor.jpg	Luke fildes, il dottore, ante 1891, 01.jpg	4050x2964	CC BY 3.0	https://commons.wikimedia.org/wiki/File:Luke_fildes,_il_dottore,_ante_1891,_01.jpg
+p/mourning/m08_edelfelt_funeral_child.jpg	Albert Edelfelt - Conveying a Child's Coffin - Google Art Project.jpg	6807x3995	Public domain	https://commons.wikimedia.org/wiki/File:Albert_Edelfelt_-_Conveying_a_Child%27s_Coffin_-_Google_Art_Project.jpg
+p/mourning/m09_repin_ivan.jpg	Moscou, galerie Tretiakov Ivan le Terrible et son fils, par Ilya Repine.jpg	2495x1916	Public domain	https://commons.wikimedia.org/wiki/File:Moscou,_galerie_Tretiakov_Ivan_le_Terrible_et_son_fils,_par_Ilya_Repine.jpg
+p/mourning/m10_weyden_descent.jpg	El Descendimiento, by Rogier van der Weyden, from Prado in Google Earth.jpg	30000x23277	Public domain	https://commons.wikimedia.org/wiki/File:El_Descendimiento,_by_Rogier_van_der_Weyden,_from_Prado_in_Google_Earth.jpg
+p/mourning/m11_giotto_lamentation.jpg	Compianto sul Cristo morto.jpg	10240x9632	Public domain	https://commons.wikimedia.org/wiki/File:Compianto_sul_Cristo_morto.jpg
+p/mourning/m13_bouguereau_day_dead.jpg	William-Adolphe Bouguereau (1825-1905) - The Day of the Dead (1859).jpg	2025x2611	Public domain	https://commons.wikimedia.org/wiki/File:William-Adolphe_Bouguereau_(1825-1905)_-_The_Day_of_the_Dead_(1859).jpg
+p/mourning/m14_millais_ophelia.jpg	John Everett Millais - Ophelia - Google Art Project.jpg	7087x4820	Public domain	https://commons.wikimedia.org/wiki/File:John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg
+p/mourning/m15_simberg_wounded_angel.jpg	The Wounded Angel - Hugo Simberg.jpg	8537x6870	Public domain	https://commons.wikimedia.org/wiki/File:The_Wounded_Angel_-_Hugo_Simberg.jpg
+p/mourning/m16_bocklin_isle_dead.jpg	Arnold Böcklin - Die Toteninsel I (Basel, Kunstmuseum).jpg	6784x4837	Public domain	https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_I_(Basel,_Kunstmuseum).jpg
+p/mourning/m18_hammershoi_sunbeams.jpg	Hammershøi Dust motes dancing.jpg	1609x1890	Public domain	https://commons.wikimedia.org/wiki/File:Hammersh%C3%B8i_Dust_motes_dancing.jpg
+p/mourning/m19_friedrich_rising_sun.jpg	Caspar David Friedrich - Frau vor untergehender Sonne.jpg	2362x1699	Public domain	https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Frau_vor_untergehender_Sonne.jpg
+p/mourning/m20_friedrich_window.jpg	Caspar David Friedrich - Frau am Fenster - Google Art Project.jpg	3072x4345	Public domain	https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Frau_am_Fenster_-_Google_Art_Project.jpg
+p/mourning/m24_delaroche_young_martyr.jpg	La Jeune Martyre - Paul Delaroche - Muse du Louvre Peintures RF 1038.jpg	3102x3549	Public domain	https://commons.wikimedia.org/wiki/File:La_Jeune_Martyre_-_Paul_Delaroche_-_Muse_du_Louvre_Peintures_RF_1038.jpg
+m15_simberg_FULL / m14_ophelia_FULL / m11_giotto_FULL	full-resolution originals of the same Commons files
+m10_mary / m10_tear / m10_magdalene	half-resolution crops of the 208 MB Weyden original (regions in m10_regions.json)
