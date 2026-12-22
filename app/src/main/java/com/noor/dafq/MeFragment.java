@@ -153,7 +153,7 @@ public class MeFragment extends Fragment {
                             java.util.Map<String, String> f = new java.util.HashMap<>();
                             f.put("token", tok);
                             Net.postForm("https://www.deviantart.com/oauth2/revoke", null, f);
-                        } catch (Exception ignored) {
+                        } catch (Throwable ignored) {
                         }
                     });
                     paint();
@@ -179,7 +179,7 @@ public class MeFragment extends Fragment {
                 msg = "يعمل المفتاح. تحدّث البث بالمصدر الرسمي";
             } catch (Net.Failure e) {
                 msg = "رفض الموقع المفتاح (" + e.code + "). تأكد من الرقم والسر";
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 msg = "تعذّر التحقق الآن. تأكد من الإنترنت";
             }
             String m = msg;

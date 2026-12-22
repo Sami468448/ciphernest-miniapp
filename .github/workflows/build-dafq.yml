@@ -43,7 +43,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - name: Launch check on emulator without network
+      - name: Launch check on Android API 30 without network
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -52,7 +52,18 @@ jobs:
           target: google_apis
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash .github/emu.sh app/build/outputs/apk/release/app-release.apk shots
+          script: bash .github/emu.sh app/build/outputs/apk/release/app-release.apk shots/api30
+
+      - name: Launch check on Android API 34 without network
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash .github/emu.sh app/build/outputs/apk/release/app-release.apk shots/api34
 
       - name: Keep screenshots
         if: always()
@@ -60,7 +71,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: shots
-          path: shots/*.png
+          path: shots/
           retention-days: 3
 
       - name: Publish release

@@ -94,7 +94,7 @@ public class WebActivity extends AppCompatActivity {
                 r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, URLUtil.guessFileName(url, cd, mime));
                 ((DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE)).enqueue(r);
                 Ui.toast(this, "بدأ التنزيل");
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 Ui.toast(this, "تعذّر التنزيل");
             }
         });
@@ -105,7 +105,7 @@ public class WebActivity extends AppCompatActivity {
             if (u != null) {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u)).addCategory(Intent.CATEGORY_BROWSABLE));
-                } catch (Exception ignored) {
+                } catch (Throwable ignored) {
                 }
             }
         });

@@ -38,7 +38,11 @@ final class Net {
     }
 
     static String enc(String s) {
-        return URLEncoder.encode(s == null ? "" : s, StandardCharsets.UTF_8);
+        try {
+            return URLEncoder.encode(s == null ? "" : s, "UTF-8");
+        } catch (java.io.UnsupportedEncodingException e) {
+            return s == null ? "" : s;
+        }
     }
 
     private static String send(String method, String url, Map<String, String> headers, String form) throws IOException {

@@ -152,7 +152,7 @@ public class FeedFragment extends Fragment {
         if (!fresh) adapter.setFooter(true, null);
         App.io.execute(() -> {
             Page page = null;
-            Exception err = null;
+            Throwable err = null;
             try {
                 page = f.load(cursor);
                 int guard = 0;
@@ -161,11 +161,11 @@ public class FeedFragment extends Fragment {
                     again.notice = page.notice;
                     page = again;
                 }
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 err = e;
             }
             Page result = page;
-            Exception error = err;
+            Throwable error = err;
             main.post(() -> {
                 if (gen != generation || !isAdded()) return;
                 busy = false;
@@ -208,7 +208,7 @@ public class FeedFragment extends Fragment {
         state.setVisibility(View.VISIBLE);
     }
 
-    private String explain(Exception e) {
+    private String explain(Throwable e) {
         if (e instanceof Net.Failure) {
             int code = ((Net.Failure) e).code;
             if (code == 401 || code == 403) {

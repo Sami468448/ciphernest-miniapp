@@ -28,7 +28,7 @@ public class CrashActivity extends Activity {
         String report;
         try {
             report = new String(Files.readAllBytes(file(this).toPath()), StandardCharsets.UTF_8);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             report = "لم أجد تفاصيل الخطأ";
         }
         int p = Ui.dp(16);

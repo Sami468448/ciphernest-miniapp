@@ -6,7 +6,7 @@ final class BuildConfigInfo {
     static String version(Context c) {
         try {
             return c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
-        } catch (Exception e) {
+        } catch (Throwable e) {
             return "";
         }
     }

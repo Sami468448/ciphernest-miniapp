@@ -152,7 +152,7 @@ final class Api {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             return b64(md.digest(verifier.getBytes("US-ASCII")));
-        } catch (Exception e) {
+        } catch (Throwable e) {
             return verifier;
         }
     }

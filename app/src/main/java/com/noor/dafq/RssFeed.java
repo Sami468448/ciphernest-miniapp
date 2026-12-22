@@ -63,7 +63,7 @@ final class RssFeed extends Feed {
                                 try {
                                     java.util.Date d = df.parse(text(x));
                                     if (d != null) a.time = d.getTime();
-                                } catch (Exception ignored) {
+                                } catch (Throwable ignored) {
                                 }
                                 break;
                             case "media:title":

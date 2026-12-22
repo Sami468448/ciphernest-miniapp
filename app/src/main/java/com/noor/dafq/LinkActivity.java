@@ -96,7 +96,7 @@ public class LinkActivity extends Activity {
                 a.category = o.optString("category");
                 a.mature = "adult".equalsIgnoreCase(o.optString("safety"));
                 if (a.image.isEmpty() && a.preview.isEmpty()) a = null;
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
             Art art = a;
             main.post(() -> {

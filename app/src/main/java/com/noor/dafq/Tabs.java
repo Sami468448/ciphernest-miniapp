@@ -22,10 +22,10 @@ final class Tabs {
                     .setShareState(CustomTabsIntent.SHARE_STATE_ON)
                     .build();
             tab.launchUrl(from, uri);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             try {
                 from.startActivity(new Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE));
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
                 Ui.toast(from, "لا يوجد متصفح لفتح الصفحة");
             }
         }

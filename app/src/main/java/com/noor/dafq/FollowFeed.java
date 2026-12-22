@@ -45,7 +45,7 @@ final class FollowFeed extends Feed {
         for (Future<Page> f : jobs) {
             try {
                 for (Art a : f.get().items) if (seen.add(a.id)) all.add(a);
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 failures++;
             }
         }

@@ -128,7 +128,7 @@ public class ViewerActivity extends AppCompatActivity {
                 if (add) faved.add(a.uuid);
                 else faved.remove(a.uuid);
                 msg = add ? "أُضيف إلى مفضلتك على الموقع" : "أُزيل من مفضلتك على الموقع";
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 msg = "تعذّر الوصول إلى حسابك الآن";
             }
             String m = msg;

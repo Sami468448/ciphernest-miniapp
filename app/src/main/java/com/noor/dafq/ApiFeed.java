@@ -53,7 +53,7 @@ final class ApiFeed extends Feed {
                 Calendar limit = Calendar.getInstance();
                 limit.add(Calendar.DAY_OF_MONTH, -60);
                 page.next = c.after(limit) ? df.format(c.getTime()) : null;
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 page.next = null;
             }
         } else if (o.optBoolean("has_more")) {

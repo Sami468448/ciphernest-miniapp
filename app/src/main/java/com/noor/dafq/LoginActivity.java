@@ -279,7 +279,7 @@ public class LoginActivity extends AppCompatActivity {
             try {
                 Api.exchange(code);
                 Store.setBrowserUser(true);
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 msg = "تعذّر إكمال الربط. حاول مرة أخرى.";
             }
             String m = msg;
@@ -317,7 +317,7 @@ public class LoginActivity extends AppCompatActivity {
             String d = URLDecoder.decode(cookies, StandardCharsets.UTF_8.name());
             Matcher m = Pattern.compile("\"username\"\\s*:\\s*\"([A-Za-z0-9_-]{2,40})\"").matcher(d);
             if (m.find()) return m.group(1);
-        } catch (Exception ignored) {
+        } catch (Throwable ignored) {
         }
         return null;
     }
@@ -349,7 +349,7 @@ public class LoginActivity extends AppCompatActivity {
             List<Art> arts = new ArrayList<>();
             try {
                 for (Art a : new RssFeed("boost:popular").load(null).items) if (!a.mature) arts.add(a);
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
             if (arts.isEmpty()) arts.addAll(Store.savedList());
             main.post(() -> {

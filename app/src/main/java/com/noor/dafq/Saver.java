@@ -41,7 +41,7 @@ final class Saver {
             DownloadManager dm = (DownloadManager) act.getSystemService(Context.DOWNLOAD_SERVICE);
             dm.enqueue(r);
             Ui.toast(act, R.string.download_started);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             Ui.toast(act, "تعذّر التنزيل");
         }
     }
@@ -80,7 +80,7 @@ final class Saver {
                     i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     act.startActivity(Intent.createChooser(i, act.getString(R.string.share_image)));
                 });
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 main.post(() -> shareLink(act, a));
             }
         });
