@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دفق</string>
+    <string name="tab_home">البث</string>
+    <string name="tab_explore">استكشاف</string>
+    <string name="tab_saved">المحفوظات</string>
+    <string name="tab_me">حسابي</string>
+    <string name="popular">الأكثر رواجًا</string>
+    <string name="newest">الأحدث</string>
+    <string name="daily">مختارات اليوم</string>
+    <string name="following">متابَعاتي</string>
+    <string name="search_hint">ابحث عن عمل أو وسم أو فنان</string>
+    <string name="retry">أعد المحاولة</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="empty">لا شيء هنا بعد</string>
+    <string name="error_net">تعذّر الاتصال. تحقق من الإنترنت ثم أعد المحاولة.</string>
+    <string name="saved_toast">حُفظ في المحفوظات</string>
+    <string name="unsaved_toast">أُزيل من المحفوظات</string>
+    <string name="download_started">بدأ التنزيل إلى الصور</string>
+    <string name="share">مشاركة</string>
+    <string name="share_image">مشاركة الصورة</string>
+    <string name="share_link">مشاركة الرابط</string>
+    <string name="open_site">فتح في الموقع</string>
+    <string name="comments">التعليقات</string>
+    <string name="follow">متابعة</string>
+    <string name="unfollow">إلغاء المتابعة</string>
+    <string name="gallery">المعرض</string>
+    <string name="favourites">مفضلاته</string>
+    <string name="login_title">كل الفن في بثّ واحد</string>
+    <string name="login_sub">تصفّح أعمال الفنانين كبثّ متواصل، احفظ ما يعجبك، وتابع من تحب.</string>
+    <string name="login_button">تسجيل الدخول بحسابك</string>
+    <string name="skip_button">تصفّح بلا حساب</string>
+    <string name="login_note">تكتب كلمة المرور في صفحة الموقع نفسها، والتطبيق لا يراها ولا يحفظها.</string>
+    <string name="logout">تسجيل الخروج</string>
+</resources>
