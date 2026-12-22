@@ -27,6 +27,10 @@ public class WebActivity extends AppCompatActivity {
 
     static void open(Activity from, String url) {
         if (url == null || url.isEmpty()) return;
+        if (Store.browserUser() && !Store.webUser()) {
+            Tabs.open(from, url);
+            return;
+        }
         from.startActivity(new Intent(from, WebActivity.class).putExtra("url", url));
     }
 

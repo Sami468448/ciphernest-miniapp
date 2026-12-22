@@ -62,7 +62,7 @@ public class MeFragment extends Fragment {
             else startActivity(new Intent(requireContext(), LoginActivity.class).putExtra("direct", true));
         });
         v.findViewById(R.id.key_save).setOnClickListener(x -> saveKeys());
-        v.findViewById(R.id.key_page).setOnClickListener(x -> WebActivity.open(requireActivity(), "https://www.deviantart.com/developers/apps"));
+        v.findViewById(R.id.key_page).setOnClickListener(x -> Tabs.open(requireActivity(), "https://www.deviantart.com/developers/apps"));
         v.findViewById(R.id.clear_cache).setOnClickListener(x -> {
             Glide.get(requireContext()).clearMemory();
             App.io.execute(() -> Glide.get(requireContext().getApplicationContext()).clearDiskCache());
@@ -85,6 +85,9 @@ public class MeFragment extends Fragment {
         if (Store.apiUser()) {
             name.setText(me.isEmpty() ? "حسابك" : me);
             state.setText("متصل بحسابك: القلب يحفظ في مفضلتك على الموقع أيضًا");
+        } else if (Store.browserUser() && !Store.webUser()) {
+            name.setText(me.isEmpty() ? "حسابك" : me);
+            state.setText("مسجّل في المتصفح، وصفحات حسابك تُفتح فيه");
         } else if (Store.webUser()) {
             name.setText(me.isEmpty() ? "حسابك" : me);
             state.setText("مسجّل في الموقع داخل التطبيق");

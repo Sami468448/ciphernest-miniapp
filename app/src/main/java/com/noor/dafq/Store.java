@@ -232,6 +232,15 @@ final class Store {
         changes++;
     }
 
+    static boolean browserUser() {
+        return p.getBoolean("browser", false);
+    }
+
+    static void setBrowserUser(boolean v) {
+        p.edit().putBoolean("browser", v).apply();
+        changes++;
+    }
+
     static String me() {
         return p.getString("me", "");
     }
@@ -246,12 +255,28 @@ final class Store {
     }
 
     static boolean signedIn() {
-        return apiUser() || webUser();
+        return apiUser() || webUser() || browserUser();
     }
 
     static void signOut() {
-        p.edit().remove("u_tok").remove("u_exp").remove("u_ref").remove("web").remove("me").remove("me_icon").apply();
+        p.edit().remove("u_tok").remove("u_exp").remove("u_ref").remove("web").remove("browser").remove("me").remove("me_icon").apply();
         changes++;
+    }
+
+    static String oauthState() {
+        return p.getString("ostate", "");
+    }
+
+    static void setOauthState(String v) {
+        p.edit().putString("ostate", v).apply();
+    }
+
+    static boolean pendingBrowser() {
+        return p.getBoolean("pbrowser", false);
+    }
+
+    static void setPendingBrowser(boolean v) {
+        p.edit().putBoolean("pbrowser", v).apply();
     }
 
     static String verifier() {

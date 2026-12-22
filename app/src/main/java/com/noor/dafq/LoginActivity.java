@@ -121,7 +121,10 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
-        if (getIntent().getBooleanExtra("direct", false)) {
+        Uri data = getIntent().getData();
+        if (data != null && data.toString().startsWith(Store.REDIRECT)) {
+            callback(data);
+        } else if (getIntent().getBooleanExtra("direct", false)) {
             findViewById(R.id.skip).setVisibility(View.GONE);
             openSheet();
         }
@@ -131,28 +134,60 @@ public class LoginActivity extends AppCompatActivity {
         return !Store.clientId().isEmpty();
     }
 
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent.putExtra("direct", getIntent().getBooleanExtra("direct", false)));
+        Uri data = intent.getData();
+        if (data != null) callback(data);
+    }
+
+    private boolean left;
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        left = true;
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (left && Store.pendingBrowser() && !finished) {
+            Store.setPendingBrowser(false);
+            askBrowserDone();
+        }
+        left = false;
+    }
+
     private void openSheet() {
         finished = false;
-        finishing.setVisibility(View.GONE);
-        sheet.setVisibility(View.VISIBLE);
-        sheet.setTranslationY(getResources().getDisplayMetrics().heightPixels);
-        sheet.animate().translationY(0).setDuration(280).start();
         if (usesApi()) {
             String v = Api.verifierNew();
             Store.setVerifier(v);
             state = UUID.randomUUID().toString();
-            web.loadUrl(Api.authorizeUrl(v, state));
-        } else {
-            web.loadUrl(LOGIN_URL);
+            Store.setOauthState(state);
+            Ui.toast(this, "سجّل في صفحة الموقع، وسيعود التطبيق وحده");
+            Tabs.open(this, Api.authorizeUrl(v, state));
+            return;
         }
+        finishing.setVisibility(View.GONE);
+        sheet.setVisibility(View.VISIBLE);
+        sheet.setTranslationY(getResources().getDisplayMetrics().heightPixels);
+        sheet.animate().translationY(0).setDuration(280).start();
+        web.loadUrl(LOGIN_URL);
     }
 
     private void closeSheet() {
+        closeSheet(true);
+    }
+
+    private void closeSheet(boolean leave) {
         sheet.animate().translationY(getResources().getDisplayMetrics().heightPixels).setDuration(240)
                 .withEndAction(() -> {
                     sheet.setVisibility(View.GONE);
                     web.loadUrl("about:blank");
-                    if (getIntent().getBooleanExtra("direct", false)) finish();
+                    if (leave && getIntent().getBooleanExtra("direct", false)) finish();
                 }).start();
     }
 
@@ -163,28 +198,87 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.lock).setVisibility("https".equals(u.getScheme()) ? View.VISIBLE : View.INVISIBLE);
     }
 
+    private static boolean social(Uri u) {
+        String h = u.getHost();
+        if (h == null) return false;
+        h = h.toLowerCase();
+        return h.endsWith("accounts.google.com") || h.endsWith("appleid.apple.com") || h.endsWith("facebook.com")
+                || h.endsWith("twitter.com") || h.equals("x.com") || h.endsWith("live.com") || h.endsWith("microsoftonline.com");
+    }
+
     private boolean route(Uri u) {
         String s = u.toString();
-        if (!s.startsWith(Store.REDIRECT)) {
-            String scheme = u.getScheme();
-            if (scheme != null && !scheme.startsWith("http") && !"about".equals(scheme)) return true;
-            return false;
+        if (s.startsWith(Store.REDIRECT)) {
+            callback(u);
+            return true;
         }
-        if (finished) return true;
+        if (social(u)) {
+            browserLogin();
+            return true;
+        }
+        String scheme = u.getScheme();
+        return scheme != null && !scheme.startsWith("http") && !"about".equals(scheme);
+    }
+
+    private void browserLogin() {
+        if (Store.pendingBrowser()) return;
+        web.stopLoading();
+        closeSheet(false);
+        Store.setPendingBrowser(true);
+        Ui.toast(this, "Google لا يسمح بالدخول داخل التطبيقات، فتحتُ الدخول في المتصفح");
+        main.postDelayed(() -> Tabs.open(this, LOGIN_URL), 250);
+    }
+
+    private void askBrowserDone() {
+        android.widget.EditText f = new android.widget.EditText(this);
+        f.setHint("اسم مستخدمك في الموقع (اختياري)");
+        f.setSingleLine(true);
+        int p = Ui.dp(20);
+        android.widget.FrameLayout box = new android.widget.FrameLayout(this);
+        box.setPadding(p, p / 2, p, 0);
+        box.addView(f);
+        new android.app.AlertDialog.Builder(this)
+                .setTitle("هل أكملت الدخول في المتصفح؟")
+                .setMessage("سيفتح التطبيق إشعاراتك ورسائلك وتعليقاتك في المتصفح حيث سجّلت. واكتب اسم مستخدمك ليظهر معرضك ومفضلتك هنا.")
+                .setView(box)
+                .setPositiveButton("نعم، أكملت", (d, w) -> {
+                    finished = true;
+                    Store.setBrowserUser(true);
+                    String n = f.getText().toString().trim().replace("@", "");
+                    if (!n.isEmpty()) Store.setMe(n, "");
+                    finishing.setVisibility(View.VISIBLE);
+                    sheet.setVisibility(View.VISIBLE);
+                    sheet.setTranslationY(0);
+                    welcome();
+                })
+                .setNeutralButton("افتح المتصفح مجددًا", (d, w) -> {
+                    Store.setPendingBrowser(true);
+                    Tabs.open(this, LOGIN_URL);
+                })
+                .setNegativeButton("لا", null)
+                .show();
+    }
+
+    private void callback(Uri u) {
+        if (finished) return;
         String code = u.getQueryParameter("code");
         String err = u.getQueryParameter("error");
         String st = u.getQueryParameter("state");
-        if (code == null || (state != null && !state.equals(st))) {
+        String want = state != null ? state : Store.oauthState();
+        if (code == null || want.isEmpty() || !want.equals(st)) {
             fail(err != null && err.contains("denied") ? "أُلغي الدخول" : "لم يكتمل الدخول. تأكد أن رابط الرجوع في تطبيق المطوّر هو " + Store.REDIRECT);
-            return true;
+            return;
         }
         finished = true;
+        Store.setOauthState("");
+        sheet.setVisibility(View.VISIBLE);
+        sheet.setTranslationY(0);
         finishing.setVisibility(View.VISIBLE);
         App.io.execute(() -> {
             String msg = null;
             try {
                 Api.exchange(code);
-                Store.setWebUser(true);
+                Store.setBrowserUser(true);
             } catch (Exception e) {
                 msg = "تعذّر إكمال الربط. حاول مرة أخرى.";
             }
@@ -192,11 +286,12 @@ public class LoginActivity extends AppCompatActivity {
             main.post(() -> {
                 if (m != null) {
                     finished = false;
+                    finishing.setVisibility(View.GONE);
+                    sheet.setVisibility(View.GONE);
                     fail(m);
                 } else welcome();
             });
         });
-        return true;
     }
 
     private void checkWebLogin(String url) {
@@ -236,7 +331,6 @@ public class LoginActivity extends AppCompatActivity {
     private void fail(String m) {
         finishing.setVisibility(View.GONE);
         Ui.toast(this, m);
-        if (usesApi()) openSheet();
     }
 
     private void done() {
