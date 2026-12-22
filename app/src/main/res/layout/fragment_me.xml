@@ -122,7 +122,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="مفتاح المطوّر (اختياري)"
+            android:text="الربط الرسمي بحسابك"
             android:textAppearance="@style/Section" />
 
         <LinearLayout
@@ -180,7 +180,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="احفظ وجرّب" />
+                    android:text="احفظ" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/key_page"

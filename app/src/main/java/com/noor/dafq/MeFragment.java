@@ -46,9 +46,9 @@ public class MeFragment extends Fragment {
         keyId = v.findViewById(R.id.key_id);
         keySecret = v.findViewById(R.id.key_secret);
         ((TextView) v.findViewById(R.id.keys_help)).setText(
-                "البث يعمل دون أي مفتاح. إن أردت المختارات اليومية الرسمية وبحثًا أدق وتسجيل دخول يربط القلب بمفضلتك في الموقع، "
-                        + "سجّل تطبيقًا مجانيًا من «صفحة التسجيل»، واكتب في خانة روابط الرجوع (Redirect URI):\n"
-                        + Store.REDIRECT + "\nثم الصق الرقم والسر هنا. يبقيان على جهازك فقط.");
+                "البث يعمل دون أي رقم. لتسجيل الدخول بحسابك (ومنه الدخول بحساب Google) سجّل تطبيقًا مجانيًا من «صفحة التسجيل» "
+                        + "واختر النوع Public، واكتب في روابط الرجوع (Redirect URI):\n"
+                        + Store.REDIRECT + "\nثم الصق رقم client_id هنا واضغط «احفظ». خانة السر اختيارية، ويبقى كل شيء على جهازك.");
         keyId.setText(Store.clientId());
         keySecret.setText(Store.clientSecret());
         grid.setChecked(Store.grid());
@@ -166,8 +166,12 @@ public class MeFragment extends Fragment {
         String id = keyId.getText().toString().trim();
         String sec = keySecret.getText().toString().trim();
         Store.setKeys(id, sec);
-        if (id.isEmpty() || sec.isEmpty()) {
-            Ui.toast(requireContext(), id.isEmpty() && sec.isEmpty() ? "أُزيل المفتاح، والبث يعمل بالخلاصات العامة" : "أكمل الخانتين");
+        if (id.isEmpty()) {
+            Ui.toast(requireContext(), sec.isEmpty() ? "أُزيل الرقم، والبث يعمل بالخلاصات العامة" : "اكتب رقم client_id أولًا");
+            return;
+        }
+        if (sec.isEmpty()) {
+            Ui.toast(requireContext(), "حُفظ الرقم. اضغط «تسجيل الدخول بحسابك» في الأعلى");
             return;
         }
         Ui.toast(requireContext(), "أجرّب المفتاح…");

@@ -153,10 +153,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (left && Store.pendingBrowser() && !finished) {
-            Store.setPendingBrowser(false);
-            askBrowserDone();
-        }
+        if (Store.pendingBrowser()) Store.setPendingBrowser(false);
         left = false;
     }
 
@@ -221,41 +218,38 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void browserLogin() {
-        if (Store.pendingBrowser()) return;
         web.stopLoading();
-        closeSheet(false);
-        Store.setPendingBrowser(true);
-        Ui.toast(this, "Google لا يسمح بالدخول داخل التطبيقات، فتحتُ الدخول في المتصفح");
-        main.postDelayed(() -> Tabs.open(this, LOGIN_URL), 250);
+        web.loadUrl(LOGIN_URL);
+        askClientId();
     }
 
-    private void askBrowserDone() {
+    private void askClientId() {
         android.widget.EditText f = new android.widget.EditText(this);
-        f.setHint("اسم مستخدمك في الموقع (اختياري)");
+        f.setHint("client_id");
         f.setSingleLine(true);
+        f.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        f.setText(Store.clientId());
         int p = Ui.dp(20);
         android.widget.FrameLayout box = new android.widget.FrameLayout(this);
         box.setPadding(p, p / 2, p, 0);
         box.addView(f);
         new android.app.AlertDialog.Builder(this)
-                .setTitle("هل أكملت الدخول في المتصفح؟")
-                .setMessage("سيفتح التطبيق إشعاراتك ورسائلك وتعليقاتك في المتصفح حيث سجّلت. واكتب اسم مستخدمك ليظهر معرضك ومفضلتك هنا.")
+                .setTitle("الدخول بحساب Google")
+                .setMessage("Google لا يسمح بالدخول داخل التطبيقات، فيتم الدخول في المتصفح ثم يعود التطبيق متصلًا بحسابك. "
+                        + "يلزم لذلك رقم client_id من تطبيق مطوّر مجاني في DeviantArt (النوع Public، ورابط الرجوع " + Store.REDIRECT + "). "
+                        + "أو ادخل هنا باسم المستخدم وكلمة المرور.")
                 .setView(box)
-                .setPositiveButton("نعم، أكملت", (d, w) -> {
-                    finished = true;
-                    Store.setBrowserUser(true);
-                    String n = f.getText().toString().trim().replace("@", "");
-                    if (!n.isEmpty()) Store.setMe(n, "");
-                    finishing.setVisibility(View.VISIBLE);
-                    sheet.setVisibility(View.VISIBLE);
-                    sheet.setTranslationY(0);
-                    welcome();
+                .setPositiveButton("ادخل عبر المتصفح", (d, w) -> {
+                    String id = f.getText().toString().trim();
+                    if (id.isEmpty()) {
+                        Ui.toast(this, "الصق رقم client_id أولًا");
+                        return;
+                    }
+                    Store.setKeys(id, Store.clientSecret());
+                    closeSheet(false);
+                    openSheet();
                 })
-                .setNeutralButton("افتح المتصفح مجددًا", (d, w) -> {
-                    Store.setPendingBrowser(true);
-                    Tabs.open(this, LOGIN_URL);
-                })
-                .setNegativeButton("لا", null)
+                .setNegativeButton("أدخل بكلمة المرور", null)
                 .show();
     }
 
@@ -266,7 +260,8 @@ public class LoginActivity extends AppCompatActivity {
         String st = u.getQueryParameter("state");
         String want = state != null ? state : Store.oauthState();
         if (code == null || want.isEmpty() || !want.equals(st)) {
-            fail(err != null && err.contains("denied") ? "أُلغي الدخول" : "لم يكتمل الدخول. تأكد أن رابط الرجوع في تطبيق المطوّر هو " + Store.REDIRECT);
+            String why = u.getQueryParameter("error_description");
+            fail(err != null && err.contains("denied") ? "أُلغي الدخول" : "لم يكتمل الدخول" + (why != null ? ": " + why : ". تأكد أن رابط الرجوع في تطبيق المطوّر هو " + Store.REDIRECT));
             return;
         }
         finished = true;
@@ -279,6 +274,8 @@ public class LoginActivity extends AppCompatActivity {
             try {
                 Api.exchange(code);
                 Store.setBrowserUser(true);
+            } catch (Net.Failure e) {
+                msg = "رفض الموقع الربط (" + e.code + "). تأكد أن نوع التطبيق Public وأن رابط الرجوع " + Store.REDIRECT;
             } catch (Throwable e) {
                 msg = "تعذّر إكمال الربط. حاول مرة أخرى.";
             }
