@@ -34,6 +34,7 @@ public class SavedFragment extends Fragment {
     }
 
     void scrollTop() {
+        if (!isAdded()) return;
         Fragment f = getChildFragmentManager().findFragmentById(R.id.holder);
         if (f instanceof FeedFragment) ((FeedFragment) f).scrollTop();
     }

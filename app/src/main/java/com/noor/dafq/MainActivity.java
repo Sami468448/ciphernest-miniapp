@@ -28,8 +28,8 @@ public class MainActivity extends AppCompatActivity {
             if (f instanceof HomeFragment) ((HomeFragment) f).scrollTop();
             else if (f instanceof SavedFragment) ((SavedFragment) f).scrollTop();
         });
+        nav.getMenu().findItem(current).setChecked(true);
         show(current);
-        nav.setSelectedItemId(current);
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {

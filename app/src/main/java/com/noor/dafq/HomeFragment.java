@@ -114,6 +114,7 @@ public class HomeFragment extends Fragment {
     }
 
     void scrollTop() {
+        if (pager == null || pager.getAdapter() == null) return;
         Fragment f = getChildFragmentManager().findFragmentByTag("f" + pager.getAdapter().getItemId(pager.getCurrentItem()));
         if (f instanceof FeedFragment) ((FeedFragment) f).scrollTop();
     }
