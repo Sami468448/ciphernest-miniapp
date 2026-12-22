@@ -174,8 +174,11 @@ final class Store {
         p.edit().putBoolean("started", true).apply();
     }
 
+    static final String APP_ID = "88174";
+
     static String clientId() {
-        return p.getString("cid", "").trim();
+        String id = p.getString("cid", "").trim();
+        return id.isEmpty() ? APP_ID : id;
     }
 
     static String clientSecret() {

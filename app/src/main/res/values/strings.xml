@@ -30,6 +30,6 @@
     <string name="login_sub">تصفّح أعمال الفنانين كبثّ متواصل، احفظ ما يعجبك، وتابع من تحب.</string>
     <string name="login_button">تسجيل الدخول بحسابك</string>
     <string name="skip_button">تصفّح بلا حساب</string>
-    <string name="login_note">تكتب كلمة المرور في صفحة الموقع نفسها، والتطبيق لا يراها ولا يحفظها.</string>
+    <string name="login_note">يفتح الدخول في متصفح هاتفك على صفحة DeviantArt نفسها، ومنها الدخول بحساب Google. التطبيق لا يرى كلمة المرور.</string>
     <string name="logout">تسجيل الخروج</string>
 </resources>

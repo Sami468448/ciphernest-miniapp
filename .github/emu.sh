@@ -45,6 +45,11 @@ fatal() {
 }
 adb shell am start -W -n $PKG/.StartActivity
 sleep 8; shot 01-welcome; fatal welcome
+tap_text "تسجيل الدخول بحسابك"
+sleep 6; shot 01b-signin; fatal signin
+adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -2
+adb shell input keyevent 4; sleep 3
+adb shell am start -W -n $PKG/.StartActivity; sleep 4
 tap_text "تصفّح بلا حساب"
 sleep 8; shot 02-home; fatal home
 tap_text "استكشاف"; sleep 4; shot 03-explore; fatal explore
