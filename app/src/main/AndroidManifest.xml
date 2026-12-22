@@ -40,6 +40,11 @@
 
         <activity android:name=".MainActivity" android:exported="false" />
         <activity
+            android:name=".CrashActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:process=":crash" />
+        <activity
             android:name=".LoginActivity"
             android:exported="true"
             android:launchMode="singleTask">
